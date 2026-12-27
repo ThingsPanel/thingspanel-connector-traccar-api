@@ -1,0 +1,37 @@
+{
+  "id": "traccar-api",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "Traccar REST API ThingsPanel connector",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/arm64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=traccar-api",
+    "CONNECTOR_INSTANCE_ID=traccar-api-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "traccar-api",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "traccar-api",
+      "service_type": 2,
+      "description": "Traccar REST API ThingsPanel connector",
+      "config": {
+        "sub_topic_prefix": "plugin/traccar-api/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}

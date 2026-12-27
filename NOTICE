@@ -1,0 +1,2 @@
+ThingsPanel growth connector candidate
+Original connector implementation: Apache-2.0 proposal. Runtime forms/reconciliation adapted from ThingsPanel Connector Kit (commit 432df37, connectors/ocpi). Existing kit/SDK licensing and dependency notices require maintainer confirmation before public distribution.
